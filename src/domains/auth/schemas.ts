@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const LoginRequestSchema = z.object({
-  name: z.string(),
+  phone_number: z.string(),
   password: z.string(),
 });
 

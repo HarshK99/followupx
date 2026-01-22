@@ -5,7 +5,7 @@ import { UserRole } from '../enums';
 
 export interface AuthUser {
   id: string;
-  distributorId: string;
+  organizationId: string;
   role: UserRole;
 }
 
@@ -22,7 +22,7 @@ export const authenticate = async (request: FastifyRequest, reply: FastifyReply)
     const payload = request.user as any; // Adjust based on JWT structure
     request.authUser = {
       id: payload.id,
-      distributorId: payload.distributorId,
+      organizationId: payload.organizationId,
       role: payload.role,
     };
   } catch (err) {

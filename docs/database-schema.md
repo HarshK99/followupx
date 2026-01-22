@@ -5,7 +5,7 @@ Complete database schema documentation for FollowUpX.
 ## Overview
 
 The database uses PostgreSQL with the following main entities:
-- Distributors (organizations)
+- Organizations (distributors)
 - Users (employees with roles)
 - Vendors (customers)
 - Visit Events (GPS-tracked visits)
@@ -14,14 +14,25 @@ The database uses PostgreSQL with the following main entities:
 
 ## Tables
 
-### distributors
+### organizations
 
-Represents distributor organizations.
+Represents organizations (distributors, wholesalers, etc.).
 
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | id | String | PK, CUID | Unique identifier |
-| name | String | NOT NULL | Distributor name |
+| name | String | NOT NULL | Organization name |
+| code | String | UNIQUE, NOT NULL | Organization code |
+| business_type | String | NOT NULL | Type of business (distributor, wholesaler, etc.) |
+| industry | String | NOT NULL | Industry (FMCG, retail, etc.) |
+| phone | String | NULL | Contact phone number |
+| email | String | NULL | Contact email |
+| address_line1 | String | NULL | Address line 1 |
+| address_line2 | String | NULL | Address line 2 |
+| city | String | NULL | City |
+| state | String | NULL | State/Province |
+| country | String | NULL | Country code |
+| timezone | String | DEFAULT 'UTC' | Timezone |
 | is_active | Boolean | DEFAULT true | Active status |
 | created_at | DateTime | DEFAULT now() | Creation timestamp |
 
@@ -32,20 +43,22 @@ Represents distributor organizations.
 
 ### users
 
-Represents employees of distributors.
+Represents employees of organizations.
 
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | id | String | PK, CUID | Unique identifier |
-| distributor_id | String | FK → distributors.id | Parent distributor |
+| organization_id | String | FK → organizations.id | Parent organization |
 | name | String | NOT NULL | User full name |
-| password | String | NOT NULL | Hashed password |
+| phone_number | String | UNIQUE, NOT NULL | Phone number (login identifier) |
+| password_hash | String | NOT NULL | Hashed password |
 | role | UserRole | NOT NULL | salesperson \| sales_manager |
 | is_active | Boolean | DEFAULT true | Active status |
 | created_at | DateTime | DEFAULT now() | Creation timestamp |
+| last_login_at | DateTime | NULL | Last login timestamp |
 
 **Relationships:**
-- Many-to-one: distributor
+- Many-to-one: organization
 - One-to-many: visit_events (as salesperson), follow_ups (created_by), follow_ups (assigned_to)
 
 ---
@@ -57,14 +70,14 @@ Represents customer/vendor locations.
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | id | String | PK, CUID | Unique identifier |
-| distributor_id | String | FK → distributors.id | Parent distributor |
+| organization_id | String | FK → organizations.id | Parent organization |
 | name | String | NOT NULL | Vendor business name |
 | phone | String | NOT NULL | Contact phone number |
 | is_active | Boolean | DEFAULT true | Active status |
 | created_at | DateTime | DEFAULT now() | Creation timestamp |
 
 **Relationships:**
-- Many-to-one: distributor
+- Many-to-one: organization
 - One-to-many: visit_events, follow_ups
 
 ---
@@ -76,7 +89,7 @@ Represents GPS-tracked visits to vendors.
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | id | String | PK, CUID | Unique identifier |
-| distributor_id | String | FK → distributors.id | Parent distributor |
+| organization_id | String | FK → organizations.id | Parent organization |
 | vendor_id | String | FK → vendors.id | Visited vendor |
 | salesperson_id | String | FK → users.id | Visiting salesperson |
 | latitude | Float | NULL | GPS latitude |
@@ -97,7 +110,7 @@ Represents follow-up tasks.
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | id | String | PK, CUID | Unique identifier |
-| distributor_id | String | FK → distributors.id | Parent distributor |
+| organization_id | String | FK → organizations.id | Parent organization |
 | vendor_id | String | FK → vendors.id | Target vendor |
 | visit_event_id | String | FK → visit_events.id, NULL | Associated visit |
 | created_by | String | FK → users.id | Task creator |
@@ -110,7 +123,7 @@ Represents follow-up tasks.
 | updated_at | DateTime | DEFAULT now(), UPDATED_AT | Last modification |
 
 **Relationships:**
-- Many-to-one: distributor, vendor, visit_event, creator (user), assignee (user)
+- Many-to-one: organization, vendor, visit_event, creator (user), assignee (user)
 - One-to-many: follow_up_outcomes
 
 ---

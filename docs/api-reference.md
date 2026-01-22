@@ -13,7 +13,7 @@ Authenticate user and receive JWT token.
 **Request Body:**
 ```json
 {
-  "name": "Ramesh Patel",
+  "phone_number": "+9198XXXXXX12",
   "password": "password123"
 }
 ```

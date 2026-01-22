@@ -9,7 +9,7 @@ export const createVisitEventHandler = async (request: FastifyRequest, reply: Fa
 
   const visitEvent = await prisma.visitEvent.create({
     data: {
-      distributor_id: authUser.distributorId,
+      organization_id: authUser.organizationId,
       vendor_id: data.vendor_id,
       salesperson_id: authUser.id,
       latitude: data.latitude ?? null,

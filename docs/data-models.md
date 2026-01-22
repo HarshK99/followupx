@@ -10,23 +10,23 @@ JSON schemas and examples for all API requests and responses.
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "properties": {
-    "name": {
+    "phone_number": {
       "type": "string",
-      "description": "User's full name"
+      "description": "User's phone number (login identifier)"
     },
     "password": {
       "type": "string",
       "description": "User's password"
     }
   },
-  "required": ["name", "password"]
+  "required": ["phone_number", "password"]
 }
 ```
 
 **Example:**
 ```json
 {
-  "name": "Ramesh Patel",
+  "phone_number": "+9198XXXXXX12",
   "password": "password123"
 }
 ```
@@ -119,7 +119,7 @@ JSON schemas and examples for all API requests and responses.
       "type": "object",
       "properties": {
         "id": { "type": "string" },
-        "distributor_id": { "type": "string" },
+        "organization_id": { "type": "string" },
         "vendor_id": { "type": "string" },
         "salesperson_id": { "type": "string" },
         "latitude": { "type": ["number", "null"] },
@@ -198,7 +198,7 @@ JSON schemas and examples for all API requests and responses.
       "type": "object",
       "properties": {
         "id": { "type": "string" },
-        "distributor_id": { "type": "string" },
+        "organization_id": { "type": "string" },
         "vendor_id": { "type": "string" },
         "visit_event_id": { "type": ["string", "null"] },
         "created_by": { "type": "string" },
@@ -240,7 +240,7 @@ JSON schemas and examples for all API requests and responses.
         "type": "object",
         "properties": {
           "id": { "type": "string" },
-          "distributor_id": { "type": "string" },
+          "organization_id": { "type": "string" },
           "vendor_id": { "type": "string" },
           "visit_event_id": { "type": ["string", "null"] },
           "created_by": { "type": "string" },
@@ -377,7 +377,7 @@ JSON schemas and examples for all API requests and responses.
         "type": "object",
         "properties": {
           "id": { "type": "string" },
-          "distributor_id": { "type": "string" },
+          "organization_id": { "type": "string" },
           "name": { "type": "string" },
           "phone": { "type": "string" },
           "is_active": { "type": "boolean" },

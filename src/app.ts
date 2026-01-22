@@ -3,7 +3,7 @@ import { CONFIG } from './common/config';
 import { authenticate } from './common/auth/middleware';
 
 // Import domain routes
-import distributorRoutes from './domains/distributor/routes';
+import organizationRoutes from './domains/organization/routes';
 import userRoutes from './domains/user/routes';
 import vendorRoutes from './domains/vendor/routes';
 import visitEventRoutes from './domains/visit-event/routes';
@@ -27,7 +27,7 @@ app.get('/health', async (request, reply) => {
 
 // Register domain routes
 app.register(authRoutes);
-app.register(distributorRoutes, { prefix: '/api' });
+app.register(organizationRoutes, { prefix: '/api' });
 app.register(userRoutes, { prefix: '/api' });
 app.register(vendorRoutes, { prefix: '/api' });
 app.register(visitEventRoutes, { prefix: '/api' });

@@ -7,7 +7,7 @@ export const getVendorsHandler = async (request: FastifyRequest, reply: FastifyR
 
   const vendors = await prisma.vendor.findMany({
     where: {
-      distributor_id: authUser.distributorId,
+      organization_id: authUser.organizationId,
       is_active: true,
     },
   });

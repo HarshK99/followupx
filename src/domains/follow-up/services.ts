@@ -9,7 +9,7 @@ export const createFollowUpHandler = async (request: FastifyRequest, reply: Fast
 
   const followUp = await prisma.followUp.create({
     data: {
-      distributor_id: authUser.distributorId,
+      organization_id: authUser.organizationId,
       vendor_id: data.vendor_id,
       visit_event_id: data.visit_event_id ?? null,
       created_by: authUser.id,
@@ -33,7 +33,7 @@ export const getFollowUpsHandler = async (request: FastifyRequest, reply: Fastif
   tomorrow.setDate(tomorrow.getDate() + 1);
 
   let where: any = {
-    distributor_id: authUser.distributorId,
+    organization_id: authUser.organizationId,
     status: 'open',
   };
 
@@ -75,7 +75,7 @@ export const addOutcomeHandler = async (request: FastifyRequest<{ Params: { id: 
       where: { id },
     });
 
-    if (!followUp || followUp.distributor_id !== authUser.distributorId) {
+    if (!followUp || followUp.organization_id !== authUser.organizationId) {
       throw new Error('Follow-up not found');
     }
 
@@ -115,7 +115,7 @@ export const rescheduleFollowUpHandler = async (request: FastifyRequest<{ Params
   const followUp = await prisma.followUp.updateMany({
     where: {
       id,
-      distributor_id: authUser.distributorId,
+      organization_id: authUser.organizationId,
     },
     data: {
       follow_up_date: new Date(data.follow_up_date),

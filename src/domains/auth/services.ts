@@ -5,19 +5,25 @@ import { generateToken } from '../../common/auth/utils';
 import { LoginRequestSchema } from './schemas';
 
 export const loginHandler = async (request: FastifyRequest, reply: FastifyReply) => {
-  const { name, password } = LoginRequestSchema.parse(request.body);
+  const { phone_number, password } = LoginRequestSchema.parse(request.body);
 
   const user = await prisma.user.findFirst({
-    where: { name, is_active: true },
+    where: { phone_number, is_active: true },
   });
 
-  if (!user || !(await bcrypt.compare(password, user.password))) {
+  if (!user || !(await bcrypt.compare(password, user.password_hash))) {
     return reply.status(401).send({ error: 'Invalid credentials' });
   }
 
+  // Update last login timestamp
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { last_login_at: new Date() },
+  });
+
   const token = generateToken({
     id: user.id,
-    distributorId: user.distributor_id,
+    organizationId: user.organization_id,
     role: user.role,
   });
 
