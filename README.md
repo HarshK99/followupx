@@ -32,7 +32,19 @@ Phase 1 backend for distributor follow-up management system.
    npm run prisma:db:push
    ```
 
-5. Start the development server:
+5. Seed initial data (optional):
+   ```bash
+   # Using psql (if available)
+   npm run db:seed
+
+   # Or using Prisma Studio
+   npm run prisma:studio
+
+   # Or run the SQL file manually in your database client
+   # File: seed.sql
+   ```
+
+6. Start the development server:
    ```bash
    npm run dev
    ```
@@ -58,9 +70,20 @@ Visit `http://localhost:3000/health` to check if the server is running.
 - `POST /api/follow-ups/:id/outcome` - Add outcome to follow-up
 - `PATCH /api/follow-ups/:id/reschedule` - Reschedule follow-up
 
-## Postman Collection
+## Seeding Initial Data
 
-Import `FollowUpX_Postman_Collection.json` for example requests and responses.
+The `seed.sql` file contains sample data for testing:
+
+- 1 distributor: "Shree Ganesh Distributors"
+- 2 users: Ramesh Patel (salesperson), Amit Shah (sales_manager)
+- 1 vendor: "Sharma General Store"
+- 1 visit event and 1 follow-up with outcome
+
+**Login credentials:**
+- Username: `Ramesh Patel` or `Amit Shah`
+- Password: `password123`
+
+Run the seed data after setting up the database to test the APIs immediately.
 
 ## Project Structure
 

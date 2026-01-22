@@ -5,3 +5,9 @@ Common architecture principles
 • Reuse over duplication. Shared logic lives in a common core, copy-paste is not allowed
 • Additive change only. New features extend existing modules without breaking APIs or schemas
 • Deterministic data integrity. State changes are explicit, deletions are logical, time logic is server-controlled
+
+
+---
+
+
+npm run db:seed
