@@ -104,3 +104,9 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Postman
+FollowUpX_Postman_Collection.json
+
+# Docs
+docs/
