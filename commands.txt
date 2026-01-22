@@ -11,3 +11,6 @@ Common architecture principles
 
 
 npm run db:seed
+
+npx prisma generate
+npx prisma migrate dev --create-only --name add-vendor-fields-and-contacts

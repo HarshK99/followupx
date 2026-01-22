@@ -379,14 +379,87 @@ JSON schemas and examples for all API requests and responses.
           "id": { "type": "string" },
           "organization_id": { "type": "string" },
           "name": { "type": "string" },
-          "phone": { "type": "string" },
+          "phone": { "type": ["string", "null"] },
+          "gst_number": { "type": ["string", "null"] },
+          "external_ref": { "type": ["string", "null"] },
+          "area": { "type": ["string", "null"] },
+          "city": { "type": ["string", "null"] },
+          "state": { "type": ["string", "null"] },
+          "latitude": { "type": ["number", "null"] },
+          "longitude": { "type": ["number", "null"] },
           "is_active": { "type": "boolean" },
-          "created_at": { "type": "string", "format": "date-time" }
+          "created_at": { "type": "string", "format": "date-time" },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "vendor_id": { "type": "string" },
+                "name": { "type": "string" },
+                "phone": { "type": ["string", "null"] },
+                "role": { "type": ["string", "null"] },
+                "is_primary": { "type": "boolean" },
+                "is_active": { "type": "boolean" },
+                "created_at": { "type": "string", "format": "date-time" }
+              }
+            }
+          }
         }
       }
     }
   },
   "required": ["vendors"]
+}
+```
+
+### Create Vendor Request
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "phone": { "type": ["string", "null"] },
+    "gst_number": { "type": ["string", "null"] },
+    "external_ref": { "type": ["string", "null"] },
+    "area": { "type": ["string", "null"] },
+    "city": { "type": ["string", "null"] },
+    "state": { "type": ["string", "null"] },
+    "latitude": { "type": ["number", "null"] },
+    "longitude": { "type": ["number", "null"] }
+  },
+  "required": ["name"]
+}
+```
+
+### Create Vendor Contact Request
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "phone": { "type": ["string", "null"] },
+    "role": { "type": ["string", "null"] },
+    "is_primary": { "type": "boolean" }
+  },
+  "required": ["name"]
+}
+```
+
+### Update Vendor Contact Request
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "phone": { "type": ["string", "null"] },
+    "role": { "type": ["string", "null"] },
+    "is_primary": { "type": "boolean" },
+    "is_active": { "type": "boolean" }
+  }
 }
 ```
 

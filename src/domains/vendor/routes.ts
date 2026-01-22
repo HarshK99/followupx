@@ -1,20 +1,22 @@
 import { FastifyInstance } from 'fastify';
 import { authenticate, authorize } from '../../common/auth/middleware';
 import { USER_ROLES } from '../../common/enums';
-import { getVendorsHandler } from './services';
+import { getVendorsHandler, createVendorHandler } from './services';
 
 export default async (fastify: FastifyInstance) => {
+  // Get vendors
   fastify.get('/vendors', {
-    preHandler: [authenticate, authorize([USER_ROLES[0]])], // salesperson
+    preHandler: [authenticate, authorize([USER_ROLES[0], USER_ROLES[1]])],
     handler: getVendorsHandler,
   });
 
-  fastify.get('/vendors/:id', async (request, reply) => {
-    // TODO: Implement
-    return { vendor: {} };
+  // Create vendor
+  fastify.post('/vendors', {
+    preHandler: [authenticate, authorize([USER_ROLES[0], USER_ROLES[1]])],
+    handler: createVendorHandler,
   });
 
-  fastify.post('/vendors', async (request, reply) => {
+  fastify.get('/vendors/:id', async (request, reply) => {
     // TODO: Implement
     return { vendor: {} };
   });

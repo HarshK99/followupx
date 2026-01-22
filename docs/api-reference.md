@@ -115,7 +115,7 @@ Create a new follow-up task. Requires salesperson role.
 
 ### GET /api/vendors
 
-Get list of active vendors for the distributor. Requires salesperson role.
+Get list of active vendors for the organization. Requires salesperson role.
 
 **Response (200):**
 ```json
@@ -123,13 +123,201 @@ Get list of active vendors for the distributor. Requires salesperson role.
   "vendors": [
     {
       "id": "v-001",
-      "distributor_id": "d-001",
+      "organization_id": "org-001",
       "name": "Sharma General Store",
-      "phone": "98XXXXXX12",
+      "phone": "+9198XXXXXX12",
+      "gst_number": "27ABCDE1234F1Z5",
+      "external_ref": "GST-SGS-078",
+      "area": "Andheri East",
+      "city": "Mumbai",
+      "state": "MH",
+      "latitude": 19.115,
+      "longitude": 72.861,
       "is_active": true,
-      "created_at": "2026-01-02T11:10:00.000Z"
+      "created_at": "2026-01-02T11:10:00.000Z",
+      "contacts": [
+        {
+          "id": "vc-001",
+          "vendor_id": "v-001",
+          "name": "Rajesh Sharma",
+          "phone": "+9198XXXXXX12",
+          "role": "owner",
+          "is_primary": true,
+          "is_active": true,
+          "created_at": "2026-01-02T11:12:00.000Z"
+        }
+      ]
     }
   ]
+}
+```
+
+---
+
+### POST /api/vendors
+
+Create a new vendor. Requires salesperson role.
+
+**Request Body:**
+```json
+{
+  "name": "Sharma General Store",
+  "phone": "+9198XXXXXX12",
+  "gst_number": "27ABCDE1234F1Z5",
+  "external_ref": "GST-SGS-078",
+  "area": "Andheri East",
+  "city": "Mumbai",
+  "state": "MH",
+  "latitude": 19.115,
+  "longitude": 72.861
+}
+```
+
+**Required Fields:** `name`
+**Optional Fields:** `phone`, `gst_number`, `external_ref`, `area`, `city`, `state`, `latitude`, `longitude`
+
+**Response (201):**
+```json
+{
+  "vendor": {
+    "id": "v-001",
+    "organization_id": "org-001",
+    "name": "Sharma General Store",
+    "phone": "+9198XXXXXX12",
+    "gst_number": "27ABCDE1234F1Z5",
+    "external_ref": "GST-SGS-078",
+    "area": "Andheri East",
+    "city": "Mumbai",
+    "state": "MH",
+    "latitude": 19.115,
+    "longitude": 72.861,
+    "is_active": true,
+    "created_at": "2026-01-02T11:10:00.000Z"
+  }
+}
+```
+
+**Notes:**
+- If `phone` is provided, a primary vendor contact is automatically created
+- Vendor creation is name-first and non-blocking
+
+---
+
+## Vendor Contact APIs
+
+### POST /api/vendors/{vendorId}/contacts
+
+Create a new contact for a vendor. Requires salesperson role.
+
+**Request Body:**
+```json
+{
+  "name": "Rajesh Sharma",
+  "phone": "+9198XXXXXX12",
+  "role": "owner",
+  "is_primary": true
+}
+```
+
+**Required Fields:** `name`
+**Optional Fields:** `phone`, `role`, `is_primary`
+
+**Response (201):**
+```json
+{
+  "vendorContact": {
+    "id": "vc-001",
+    "vendor_id": "v-001",
+    "name": "Rajesh Sharma",
+    "phone": "+9198XXXXXX12",
+    "role": "owner",
+    "is_primary": true,
+    "is_active": true,
+    "created_at": "2026-01-02T11:12:00.000Z"
+  }
+}
+```
+
+**Notes:**
+- At most one contact can be primary per vendor
+- Setting `is_primary: true` will unset primary status from other contacts
+
+---
+
+### GET /api/vendors/{vendorId}/contacts
+
+Get all active contacts for a vendor. Requires salesperson role.
+
+**Response (200):**
+```json
+{
+  "contacts": [
+    {
+      "id": "vc-001",
+      "vendor_id": "v-001",
+      "name": "Rajesh Sharma",
+      "phone": "+9198XXXXXX12",
+      "role": "owner",
+      "is_primary": true,
+      "is_active": true,
+      "created_at": "2026-01-02T11:12:00.000Z"
+    },
+    {
+      "id": "vc-002",
+      "vendor_id": "v-001",
+      "name": "Amit",
+      "phone": "+9197XXXXXX45",
+      "role": "manager",
+      "is_primary": false,
+      "is_active": true,
+      "created_at": "2026-01-05T09:30:00.000Z"
+    }
+  ]
+}
+```
+
+---
+
+### PUT /api/vendors/{vendorId}/contacts/{contactId}
+
+Update a vendor contact. Requires salesperson role.
+
+**Request Body:**
+```json
+{
+  "name": "Rajesh Kumar Sharma",
+  "phone": "+9198XXXXXX12",
+  "role": "owner",
+  "is_primary": true
+}
+```
+
+**Response (200):**
+```json
+{
+  "vendorContact": {
+    "id": "vc-001",
+    "vendor_id": "v-001",
+    "name": "Rajesh Kumar Sharma",
+    "phone": "+9198XXXXXX12",
+    "role": "owner",
+    "is_primary": true,
+    "is_active": true,
+    "created_at": "2026-01-02T11:12:00.000Z"
+  }
+}
+```
+
+---
+
+### DELETE /api/vendors/{vendorId}/contacts/{contactId}
+
+Soft delete a vendor contact. Requires sales_manager role.
+
+**Response (200):**
+```json
+{
+  "success": true
 }
 ```
 

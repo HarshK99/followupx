@@ -72,13 +72,40 @@ Represents customer/vendor locations.
 | id | String | PK, CUID | Unique identifier |
 | organization_id | String | FK → organizations.id | Parent organization |
 | name | String | NOT NULL | Vendor business name |
-| phone | String | NOT NULL | Contact phone number |
+| phone | String | NULL | Primary contact phone number |
+| gst_number | String | NULL | GST registration number |
+| external_ref | String | NULL | External reference identifier |
+| area | String | NULL | Area/neighborhood |
+| city | String | NULL | City |
+| state | String | NULL | State/Province |
+| latitude | Float | NULL | GPS latitude |
+| longitude | Float | NULL | GPS longitude |
 | is_active | Boolean | DEFAULT true | Active status |
 | created_at | DateTime | DEFAULT now() | Creation timestamp |
 
 **Relationships:**
 - Many-to-one: organization
-- One-to-many: visit_events, follow_ups
+- One-to-many: visit_events, follow_ups, vendor_contacts
+
+---
+
+### vendor_contacts
+
+Represents contact persons associated with vendors.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| id | String | PK, CUID | Unique identifier |
+| vendor_id | String | FK → vendors.id | Parent vendor |
+| name | String | NOT NULL | Contact person's name |
+| phone | String | NULL | Contact phone number |
+| role | String | NULL | Contact's role (owner, manager, etc.) |
+| is_primary | Boolean | DEFAULT false | Whether this is the primary contact |
+| is_active | Boolean | DEFAULT true | Active status |
+| created_at | DateTime | DEFAULT now() | Creation timestamp |
+
+**Relationships:**
+- Many-to-one: vendor
 
 ---
 

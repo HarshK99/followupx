@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "FollowUpX Backend API",
-    "description": "API collection for distributor follow-up management system",
+    "description": "API collection for organization follow-up management system",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -20,7 +20,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Ramesh Patel\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"phone_number\": \"+9198XXXXXX12\",\n  \"password\": \"password123\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/auth/login",
@@ -41,7 +41,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Ramesh Patel\",\n  \"password\": \"password123\"\n}",
+                  "raw": "{\n  \"phone_number\": \"+9198XXXXXX12\",\n  \"password\": \"password123\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -76,7 +76,395 @@
       ]
     },
     {
-      "name": "Salesperson APIs",
+      "name": "Vendor Management",
+      "item": [
+        {
+          "name": "Get Vendors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/vendors",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Vendors List",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/vendors",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"vendors\": [\n    {\n      \"id\": \"v-001\",\n      \"organization_id\": \"org-001\",\n      \"name\": \"Sharma General Store\",\n      \"phone\": \"+9198XXXXXX12\",\n      \"gst_number\": \"27ABCDE1234F1Z5\",\n      \"external_ref\": \"GST-SGS-078\",\n      \"area\": \"Andheri East\",\n      \"city\": \"Mumbai\",\n      \"state\": \"MH\",\n      \"latitude\": 19.115,\n      \"longitude\": 72.861,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-02T11:10:00.000Z\",\n      \"contacts\": [\n        {\n          \"id\": \"vc-001\",\n          \"name\": \"Rajesh Sharma\",\n          \"phone\": \"+9198XXXXXX12\",\n          \"role\": \"owner\",\n          \"is_primary\": true\n        }\n      ]\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Vendor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New General Store\",\n  \"phone\": \"+9198XXXXXX99\",\n  \"gst_number\": \"27XYZAB5678C2D3\",\n  \"external_ref\": \"GST-NGS-001\",\n  \"area\": \"Bandra West\",\n  \"city\": \"Mumbai\",\n  \"state\": \"MH\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/vendors",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Vendor Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New General Store\",\n  \"phone\": \"+9198XXXXXX99\",\n  \"gst_number\": \"27XYZAB5678C2D3\",\n  \"external_ref\": \"GST-NGS-001\",\n  \"area\": \"Bandra West\",\n  \"city\": \"Mumbai\",\n  \"state\": \"MH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/vendors",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"vendor\": {\n    \"id\": \"v-002\",\n    \"organization_id\": \"org-001\",\n    \"name\": \"New General Store\",\n    \"phone\": \"+9198XXXXXX99\",\n    \"gst_number\": \"27XYZAB5678C2D3\",\n    \"external_ref\": \"GST-NGS-001\",\n    \"area\": \"Bandra West\",\n    \"city\": \"Mumbai\",\n    \"state\": \"MH\",\n    \"latitude\": null,\n    \"longitude\": null,\n    \"is_active\": true,\n    \"created_at\": \"2026-01-22T10:00:00.000Z\",\n    \"contacts\": [\n      {\n        \"id\": \"vc-new\",\n        \"name\": \"Contact Person\",\n        \"phone\": \"+9198XXXXXX99\",\n        \"role\": \"owner\",\n        \"is_primary\": true\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Vendor Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/vendors/v-001/contacts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors",
+                "v-001",
+                "contacts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Vendor Contacts List",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/vendors/v-001/contacts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "v-001",
+                    "contacts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"contacts\": [\n    {\n      \"id\": \"vc-001\",\n      \"vendor_id\": \"v-001\",\n      \"name\": \"Rajesh Sharma\",\n      \"phone\": \"+9198XXXXXX12\",\n      \"role\": \"owner\",\n      \"is_primary\": true,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-02T11:12:00.000Z\"\n    },\n    {\n      \"id\": \"vc-002\",\n      \"vendor_id\": \"v-001\",\n      \"name\": \"Amit\",\n      \"phone\": \"+9197XXXXXX45\",\n      \"role\": \"manager\",\n      \"is_primary\": false,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-05T09:30:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Vendor Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"phone\": \"+9198XXXXXX88\",\n  \"role\": \"manager\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/vendors/v-001/contacts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors",
+                "v-001",
+                "contacts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Contact Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"phone\": \"+9198XXXXXX88\",\n  \"role\": \"manager\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/vendors/v-001/contacts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "v-001",
+                    "contacts"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"contact\": {\n    \"id\": \"vc-003\",\n    \"vendor_id\": \"v-001\",\n    \"name\": \"Priya Sharma\",\n    \"phone\": \"+9198XXXXXX88\",\n    \"role\": \"manager\",\n    \"is_primary\": false,\n    \"is_active\": true,\n    \"created_at\": \"2026-01-22T10:15:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Vendor Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma (Updated)\",\n  \"phone\": \"+9198XXXXXX89\",\n  \"role\": \"owner\",\n  \"is_primary\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/vendors/v-001/contacts/vc-003",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors",
+                "v-001",
+                "contacts",
+                "vc-003"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Contact Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Priya Sharma (Updated)\",\n  \"phone\": \"+9198XXXXXX89\",\n  \"role\": \"owner\",\n  \"is_primary\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/vendors/v-001/contacts/vc-003",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "v-001",
+                    "contacts",
+                    "vc-003"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"contact\": {\n    \"id\": \"vc-003\",\n    \"vendor_id\": \"v-001\",\n    \"name\": \"Priya Sharma (Updated)\",\n    \"phone\": \"+9198XXXXXX89\",\n    \"role\": \"owner\",\n    \"is_primary\": true,\n    \"is_active\": true,\n    \"updated_at\": \"2026-01-22T10:20:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Vendor Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/vendors/v-001/contacts/vc-003",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vendors",
+                "v-001",
+                "contacts",
+                "vc-003"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Contact Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/vendors/v-001/contacts/vc-003",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "v-001",
+                    "contacts",
+                    "vc-003"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Contact deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Visit Events & Follow-ups",
       "item": [
         {
           "name": "Create Visit Event",
@@ -143,7 +531,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"visitEvent\": {\n    \"id\": \"ve-001\",\n    \"distributor_id\": \"d-001\",\n    \"vendor_id\": \"v-001\",\n    \"salesperson_id\": \"u-001\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777,\n    \"location_source\": \"automatic\",\n    \"created_at\": \"2026-01-22T10:00:00.000Z\"\n  }\n}"
+              "body": "{\n  \"visitEvent\": {\n    \"id\": \"ve-001\",\n    \"organization_id\": \"org-001\",\n    \"vendor_id\": \"v-001\",\n    \"salesperson_id\": \"u-001\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777,\n    \"location_source\": \"automatic\",\n    \"created_at\": \"2026-01-22T10:00:00.000Z\"\n  }\n}"
             }
           ]
         },
@@ -212,59 +600,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"followUp\": {\n    \"id\": \"f-001\",\n    \"distributor_id\": \"d-001\",\n    \"vendor_id\": \"v-001\",\n    \"visit_event_id\": \"ve-001\",\n    \"created_by\": \"u-001\",\n    \"assigned_to\": \"u-001\",\n    \"reason\": \"promised_order\",\n    \"follow_up_date\": \"2026-01-27T00:00:00.000Z\",\n    \"note\": \"Will order 5 cartons\",\n    \"status\": \"open\",\n    \"created_at\": \"2026-01-22T10:05:00.000Z\",\n    \"updated_at\": \"2026-01-22T10:05:00.000Z\"\n  }\n}"
-            }
-          ]
-        },
-        {
-          "name": "Get Vendors",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{jwt_token}}"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/vendors",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "vendors"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Vendors List",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{base_url}}/api/vendors",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "vendors"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"vendors\": [\n    {\n      \"id\": \"v-001\",\n      \"distributor_id\": \"d-001\",\n      \"name\": \"Sharma General Store\",\n      \"phone\": \"98XXXXXX12\",\n      \"is_active\": true,\n      \"created_at\": \"2026-01-02T11:10:00.000Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"followUp\": {\n    \"id\": \"f-001\",\n    \"organization_id\": \"org-001\",\n    \"vendor_id\": \"v-001\",\n    \"visit_event_id\": \"ve-001\",\n    \"created_by\": \"u-001\",\n    \"assigned_to\": \"u-001\",\n    \"reason\": \"promised_order\",\n    \"follow_up_date\": \"2026-01-27T00:00:00.000Z\",\n    \"note\": \"Will order 5 cartons\",\n    \"status\": \"open\",\n    \"created_at\": \"2026-01-22T10:05:00.000Z\",\n    \"updated_at\": \"2026-01-22T10:05:00.000Z\"\n  }\n}"
             }
           ]
         }
@@ -333,7 +669,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"followUps\": [\n    {\n      \"id\": \"f-001\",\n      \"distributor_id\": \"d-001\",\n      \"vendor_id\": \"v-001\",\n      \"visit_event_id\": \"ve-001\",\n      \"created_by\": \"u-001\",\n      \"assigned_to\": \"u-001\",\n      \"reason\": \"promised_order\",\n      \"follow_up_date\": \"2026-01-22T00:00:00.000Z\",\n      \"note\": \"Will order 5 cartons\",\n      \"status\": \"open\",\n      \"created_at\": \"2026-01-22T10:05:00.000Z\",\n      \"updated_at\": \"2026-01-22T10:05:00.000Z\",\n      \"vendor\": {\n        \"id\": \"v-001\",\n        \"name\": \"Sharma General Store\"\n      },\n      \"creator\": {\n        \"id\": \"u-001\",\n        \"name\": \"Ramesh Patel\"\n      },\n      \"assignee\": {\n        \"id\": \"u-001\",\n        \"name\": \"Ramesh Patel\"\n      },\n      \"visit_event\": {\n        \"id\": \"ve-001\",\n        \"latitude\": 19.076,\n        \"longitude\": 72.8777\n      }\n    }\n  ]\n}"
+              "body": "{\n  \"followUps\": [\n    {\n      \"id\": \"f-001\",\n      \"organization_id\": \"org-001\",\n      \"vendor_id\": \"v-001\",\n      \"visit_event_id\": \"ve-001\",\n      \"created_by\": \"u-001\",\n      \"assigned_to\": \"u-001\",\n      \"reason\": \"promised_order\",\n      \"follow_up_date\": \"2026-01-22T00:00:00.000Z\",\n      \"note\": \"Will order 5 cartons\",\n      \"status\": \"open\",\n      \"created_at\": \"2026-01-22T10:05:00.000Z\",\n      \"updated_at\": \"2026-01-22T10:05:00.000Z\",\n      \"vendor\": {\n        \"id\": \"v-001\",\n        \"name\": \"Sharma General Store\"\n      },\n      \"creator\": {\n        \"id\": \"u-001\",\n        \"name\": \"Ramesh Patel\"\n      },\n      \"assignee\": {\n        \"id\": \"u-001\",\n        \"name\": \"Ramesh Patel\"\n      },\n      \"visit_event\": {\n        \"id\": \"ve-001\",\n        \"latitude\": 19.076,\n        \"longitude\": 72.8777\n      }\n    }\n  ]\n}"
             }
           ]
         },

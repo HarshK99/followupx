@@ -13,8 +13,14 @@ VALUES
   ('u-002', 'org-001', 'Amit Shah', '+9198XXXXXX13', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'sales_manager', true, '2026-01-01T09:30:00Z', NULL);
 
 -- Insert vendors
-INSERT INTO vendors (id, organization_id, name, phone, is_active, created_at)
-VALUES ('v-001', 'org-001', 'Sharma General Store', '98XXXXXX12', true, '2026-01-02T11:10:00Z');
+INSERT INTO vendors (id, organization_id, name, phone, gst_number, external_ref, area, city, state, latitude, longitude, is_active, created_at)
+VALUES ('v-001', 'org-001', 'Sharma General Store', '+9198XXXXXX12', '27ABCDE1234F1Z5', 'GST-SGS-078', 'Andheri East', 'Mumbai', 'MH', 19.115, 72.861, true, '2026-01-02T11:10:00Z');
+
+-- Insert vendor contacts
+INSERT INTO vendor_contacts (id, vendor_id, name, phone, role, is_primary, is_active, created_at)
+VALUES
+  ('vc-001', 'v-001', 'Rajesh Sharma', '+9198XXXXXX12', 'owner', true, true, '2026-01-02T11:12:00Z'),
+  ('vc-002', 'v-001', 'Amit', '+9197XXXXXX45', 'manager', false, true, '2026-01-05T09:30:00Z');
 
 -- Insert visit event
 INSERT INTO visit_events (id, organization_id, vendor_id, salesperson_id, latitude, longitude, location_source, created_at)
