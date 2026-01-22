@@ -9,8 +9,8 @@ VALUES ('org-001', 'Shree Ganesh Distributors', 'SGD-MH', 'distributor', 'FMCG',
 -- Password for all users: "password123"
 INSERT INTO users (id, organization_id, name, phone_number, password_hash, role, is_active, created_at, last_login_at)
 VALUES
-  ('u-001', 'org-001', 'Ramesh Patel', '+9198XXXXXX12', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'salesperson', true, '2026-01-01T09:30:00Z', '2026-01-10T08:55:00Z'),
-  ('u-002', 'org-001', 'Amit Shah', '+9198XXXXXX13', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'sales_manager', true, '2026-01-01T09:30:00Z', NULL);
+  ('u-001', 'org-001', 'Ramesh Patel', '+9198XXXXXX12', '$2b$10$ql/eilXC9ZbidRR4A9ZawODk0nNQuPnYlNhJYIqQ8ChAZgngySwpW', 'salesperson', true, '2026-01-01T09:30:00Z', '2026-01-10T08:55:00Z'),
+  ('u-002', 'org-001', 'Amit Shah', '+9198XXXXXX13', '$2b$10$ql/eilXC9ZbidRR4A9ZawODk0nNQuPnYlNhJYIqQ8ChAZgngySwpW', 'sales_manager', true, '2026-01-01T09:30:00Z', NULL);
 
 -- Insert vendors
 INSERT INTO vendors (id, organization_id, name, phone, gst_number, external_ref, area, city, state, latitude, longitude, is_active, created_at)
