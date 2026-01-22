@@ -14,3 +14,96 @@ npm run db:seed
 
 npx prisma generate
 npx prisma migrate dev --create-only --name add-vendor-fields-and-contacts
+
+
+-----
+Below is a **single, precise Copilot prompt** that implements *only* the hardening changes discussed.
+It does **not** add features. It locks architecture discipline before backend integration.
+
+You can paste this directly into Copilot.
+
+---
+
+### Copilot prompt. Phase 1 hardening before backend integration
+
+You are improving an existing Next.js (App Router) frontend that already has role-based routing, a design system, and mock API integration.
+
+**Goal**
+Harden the frontend architecture so backend integration can happen without refactors, enforcing modularity, reuse, and strict separation of concerns.
+
+---
+
+#### Required changes
+
+**1. Auth and session abstraction**
+
+* Create a centralized auth adapter in `core/auth`
+* Expose methods: `getSession`, `setSession`, `clearSession`, `getToken`
+* Remove direct `localStorage` access from screens and API calls
+* All token usage must go through this adapter
+
+**2. Central API client**
+
+* Implement a single API client in `core/api`
+* All network calls must go through this client
+* Add request interception to attach auth token
+* Add centralized response and error handling
+* Screens must never call `fetch` directly
+
+**3. Route-level role guards**
+
+* Enforce role checks at the layout level (`SalesLayout`, `ManagerLayout`)
+* Reject incorrect roles early and redirect to login
+* Remove role checks from individual screens
+
+**4. Server state discipline**
+
+* Use React Query for all server data
+* No domain data in React context or component state
+* UI state only for filters, tabs, modals, and temporary inputs
+
+**5. Design system enforcement**
+
+* Forbid inline styles outside the design system
+* Ensure all spacing, color, and typography come from design tokens
+* Components must remain role-agnostic and stateless
+
+---
+
+#### Architecture guardrails (non-negotiable)
+
+* Screens may only import from `core/api`, never construct URLs
+* No duplicated API logic across screens
+* No business logic in UI components
+* No cross-imports between sales and manager modules
+* Existing folder structure must be preserved
+* Changes must be additive and non-breaking
+
+---
+
+#### Explicit non-goals
+
+* Do not add new features
+* Do not integrate real backend yet
+* Do not introduce global state for domain data
+* Do not add analytics, tracking, or feature flags
+
+---
+
+#### Deliverables
+
+* Auth adapter implementation
+* Central API client with token and error handling
+* Cleaned-up screens using the API client
+* Layout-level role guards
+* Removal of direct `fetch` and `localStorage` usage
+* Code remains modular, reusable, and architecture-compliant
+
+---
+
+**Quality bar**
+The codebase must be backend-ready with zero architectural debt introduced and no repetition of logic.
+
+---
+
+If you want next after this, the correct follow-up prompt is **Phase 2: backend integration**, not UI expansion.

@@ -53,20 +53,20 @@ npm run db:seed
 npm run dev
 ```
 
-The server will start at `http://localhost:3000`.
+The server will start at `http://localhost:3001`.
 
 ## Testing the APIs
 
 ### Health Check
 ```bash
-curl http://localhost:3000/health
+curl http://localhost:3001/health
 # Response: {"status": "ok"}
 ```
 
 ### Authentication
 ```bash
 # Login as salesperson
-curl -X POST http://localhost:3000/auth/login \
+curl -X POST http://localhost:3001/auth/login \
   -H "Content-Type: application/json" \
   -d '{"name": "Ramesh Patel", "password": "password123"}'
 
@@ -77,14 +77,14 @@ curl -X POST http://localhost:3000/auth/login \
 Use the JWT token from login in Authorization header:
 ```bash
 curl -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-     http://localhost:3000/api/vendors
+     http://localhost:3001/api/vendors
 ```
 
 ## Postman Collection
 
 1. Import `FollowUpX_Postman_Collection.json`
 2. Set environment variables:
-   - `base_url`: `http://localhost:3000`
+   - `base_url`: `http://localhost:3001`
    - `jwt_token`: (from login response)
 3. Run the authentication request first
 4. Test other endpoints
@@ -130,7 +130,7 @@ After seeding, you can login with:
 - Ensure correct user credentials
 
 ### Port Conflicts
-- Change PORT in `.env` if 3000 is busy
+- Change PORT in `.env` if 3001 is busy
 - Check for other Node processes
 
 ### Build Errors

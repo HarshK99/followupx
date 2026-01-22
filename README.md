@@ -49,11 +49,11 @@ Phase 1 backend for distributor follow-up management system.
    npm run dev
    ```
 
-The server will start on port 3000 (or as specified in `.env`).
+The server will start on port 3001 (or as specified in `.env`).
 
 ## Health Check
 
-Visit `http://localhost:3000/health` to check if the server is running.
+Visit `http://localhost:3001/health` to check if the server is running.
 
 ## API Endpoints
 

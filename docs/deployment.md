@@ -76,7 +76,7 @@ COPY . .
 
 RUN npm run build
 
-EXPOSE 3000
+EXPOSE 3001
 
 CMD ["npm", "start"]
 ```
@@ -88,7 +88,7 @@ services:
   app:
     build: .
     ports:
-      - "3000:3000"
+      - "3001:3001"
     environment:
       - DATABASE_URL=postgresql://user:password@db:5432/followupx
       - JWT_SECRET=your-secret-key
@@ -123,7 +123,7 @@ JWT_SECRET=your-super-secure-random-jwt-secret-here
 
 # Application
 NODE_ENV=production
-PORT=3000
+PORT=3001
 
 # Optional: Logging
 LOG_LEVEL=info
