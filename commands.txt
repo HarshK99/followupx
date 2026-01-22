@@ -1,0 +1,7 @@
+Common architecture principles
+
+• Domain-first modular design. Each domain is self-contained with clear public interfaces and no circular dependencies
+• Business logic isolation. Routes handle HTTP only, services own rules, repositories own data access
+• Reuse over duplication. Shared logic lives in a common core, copy-paste is not allowed
+• Additive change only. New features extend existing modules without breaking APIs or schemas
+• Deterministic data integrity. State changes are explicit, deletions are logical, time logic is server-controlled

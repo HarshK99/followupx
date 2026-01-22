@@ -1,0 +1,147 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  salesperson
+  sales_manager
+}
+
+enum FollowUpReason {
+  promised_order
+  price_confirmation
+  stock_availability
+  decision_pending
+  payment_follow_up
+}
+
+enum FollowUpStatus {
+  open
+  completed
+  cancelled
+}
+
+enum FollowUpOutcomeType {
+  order_placed
+  postponed
+  cancelled
+  no_response
+}
+
+enum LocationSource {
+  automatic
+  manual
+}
+
+model Distributor {
+  id        String   @id @default(cuid())
+  name      String
+  is_active Boolean  @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  users         User[]
+  vendors       Vendor[]
+  visit_events  VisitEvent[]
+  follow_ups    FollowUp[]
+
+  @@map("distributors")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  distributor_id String
+  name           String
+  password       String
+  role           UserRole
+  is_active      Boolean  @default(true)
+  created_at     DateTime @default(now()) @db.Timestamp(6)
+
+  distributor    Distributor @relation(fields: [distributor_id], references: [id], onDelete: Cascade)
+
+  visit_events_as_salesperson VisitEvent[] @relation("salesperson")
+  created_follow_ups          FollowUp[]   @relation("created_by")
+  assigned_follow_ups         FollowUp[]   @relation("assigned_to")
+
+  @@map("users")
+}
+
+model Vendor {
+  id             String   @id @default(cuid())
+  distributor_id String
+  name           String
+  phone          String
+  is_active      Boolean  @default(true)
+  created_at     DateTime @default(now()) @db.Timestamp(6)
+
+  distributor    Distributor @relation(fields: [distributor_id], references: [id], onDelete: Cascade)
+
+  visit_events VisitEvent[]
+  follow_ups   FollowUp[]
+
+  @@map("vendors")
+}
+
+model VisitEvent {
+  id               String   @id @default(cuid())
+  distributor_id   String
+  vendor_id        String
+  salesperson_id   String
+  latitude         Float?
+  longitude        Float?
+  location_source  LocationSource
+  created_at       DateTime @default(now()) @db.Timestamp(6)
+
+  distributor Distributor @relation(fields: [distributor_id], references: [id], onDelete: Cascade)
+  vendor      Vendor      @relation(fields: [vendor_id], references: [id], onDelete: Cascade)
+  salesperson User        @relation("salesperson", fields: [salesperson_id], references: [id], onDelete: Cascade)
+
+  follow_ups FollowUp[]
+
+  @@map("visit_events")
+}
+
+model FollowUp {
+  id              String   @id @default(cuid())
+  distributor_id  String
+  vendor_id       String
+  visit_event_id  String?
+  created_by      String
+  assigned_to     String
+  reason          FollowUpReason
+  follow_up_date  DateTime @db.Date
+  note            String?
+  status          FollowUpStatus @default(open)
+  created_at      DateTime @default(now()) @db.Timestamp(6)
+  updated_at      DateTime @updatedAt @db.Timestamp(6)
+
+  distributor  Distributor  @relation(fields: [distributor_id], references: [id], onDelete: Cascade)
+  vendor       Vendor       @relation(fields: [vendor_id], references: [id], onDelete: Cascade)
+  visit_event  VisitEvent?  @relation(fields: [visit_event_id], references: [id], onDelete: SetNull)
+  creator      User         @relation("created_by", fields: [created_by], references: [id], onDelete: Cascade)
+  assignee     User         @relation("assigned_to", fields: [assigned_to], references: [id], onDelete: Cascade)
+
+  outcomes FollowUpOutcome[]
+
+  @@map("follow_ups")
+}
+
+model FollowUpOutcome {
+  id                   String   @id @default(cuid())
+  follow_up_id         String
+  outcome              FollowUpOutcomeType
+  outcome_note         String?
+  next_follow_up_date  DateTime? @db.Date
+  created_at           DateTime @default(now()) @db.Timestamp(6)
+
+  follow_up FollowUp @relation(fields: [follow_up_id], references: [id], onDelete: Cascade)
+
+  @@map("follow_up_outcomes")
+}
